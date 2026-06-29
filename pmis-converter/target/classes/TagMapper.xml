@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kdn.pmisconverter.mapper.TagMapper">
+    <select id="getAllTags" resultType="com.kdn.pmisconverter.mapper.Tag">
+        SELECT
+            MENO_CD AS plantCode,
+            TAG_NM AS orgTag,
+            ALIAS_NM AS stdTag,
+            DATA_TYPE AS dataType
+        FROM tb_tag
+        WHERE MENO_CD IN
+        <foreach item="code" collection="plantCodes" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        AND IS_COLLECT = 'YES'
+    </select>
+</mapper>
